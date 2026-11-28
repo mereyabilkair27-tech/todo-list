@@ -158,6 +158,7 @@ function TodosPage({ token }) {
       if (!response.ok) {
         throw new Error("Could not complete the todo.");
       }
+      invalidateCache();
     } catch (error) {
       setTodoList((previous) =>
         previous.map((todo) => (todo.id === id ? originalTodo : todo)),
@@ -172,7 +173,7 @@ function TodosPage({ token }) {
     if (!originalTodo) return;
 
     setTodoList((previous) =>
-      previous.map((todo) => (todo.id === editedTodo.id ? editedTodo : todo)),
+      previous.map((todo) => (todo.id === editedTodo.id ? originalTodo : todo)),
     );
     setError("");
 
