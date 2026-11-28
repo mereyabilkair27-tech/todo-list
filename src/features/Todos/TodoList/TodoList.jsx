@@ -1,16 +1,22 @@
+import { useMemo } from "react";
 import TodoListItem from "./TodoListItem";
 
-function TodoList({ todoList, onCompleteTodo, onUpdateTodo }) {
+function TodoList({ todoList, dataVersion, onCompleteTodo, onUpdateTodo }) {
+  const filteredTodoList = useMemo(() => {
+    return {
+      version: dataVersion,
+      todos: todoList.filter((todo) => !todo.isCompleted),
+    };
+  }, [todoList, dataVersion]);
+
   return (
     <ul>
-      {todoList
-      .filter((todo) => !todo.isCompleted)
-      .map((todo) => (
+      {filteredTodoList.todos.map((todo) => (
         <TodoListItem
-        key={todo.id}
-        todo={todo}
-        onCompleteTodo={onCompleteTodo}
-        onUpdateTodo={onUpdateTodo}
+          key={todo.id}
+          todo={todo}
+          onCompleteTodo={onCompleteTodo}
+          onUpdateTodo={onUpdateTodo}
         />
       ))}
     </ul>
