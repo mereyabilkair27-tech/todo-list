@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import TodoForm from "./TodoForm";
 import TodoList from "./TodoList/TodoList";
 import SortBy from "../../shared/SortBy";
@@ -42,7 +42,7 @@ function TodosPage({ token }) {
       };
 
       if (debouncedFilterTerm) {
-        paramsObject.filter = debouncedFilterTerm;
+        paramsObject.find = debouncedFilterTerm;
       }
       const params = new URLSearchParams(paramsObject);
 
@@ -185,20 +185,18 @@ function TodosPage({ token }) {
           "X-CSRF-TOKEN": token,
         },
         body: JSON.stringify({
-          title: editedTodo.title,
-          isCompleted: editedTodo.isCompleted,
+          isCompleted: true,
         }),
       });
 
       if (!response.ok) {
         throw new Error("Could not update the todo.");
       }
+
       invalidateCache();
     } catch (error) {
       setTodoList((previous) =>
-        previous.map((todo) =>
-          todo.id === editedTodo.id ? originalTodo : todo,
-        ),
+        previous.map((todo) => (todo.id === id ? originalTodo : todo)),
       );
       setError(error.message);
     }
