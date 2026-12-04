@@ -1,22 +1,18 @@
-import { useState } from "react";
 import Header from "./shared/Header";
+
 import Logon from "./features/Logon";
 import TodosPage from "./features/Todos/TodosPage";
+import { useAuth } from "./contexts/AuthContext";
 import "./App.css";
 
 function App() {
-  const [email, setEmail] = useState("");
-  const [token, setToken] = useState("");
+  const { isAuthenticated } = useAuth();
 
   return (
     <div>
-      <Header email={email} onSetEmail={setEmail} onSetToken={setToken} />
+      <Header />
 
-      {token ? (
-        <TodosPage token={token} />
-      ) : (
-        <Logon onSetEmail={setEmail} onSetToken={setToken} />
-      )}
+      {isAuthenticated ? <TodosPage /> : <Logon />}
     </div>
   );
 }

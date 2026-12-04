@@ -6,7 +6,7 @@ function FilterInput({ filterTerm, onFilterChange }) {
         id="filterInput"
         type="text"
         value={filterTerm}
-        onChange={onFilterChange}
+        onChange={(e) => onFilterChange(e.target.value)}
         placeholder="Search by title..."
       />
     </div>
