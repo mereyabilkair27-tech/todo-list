@@ -1,17 +1,31 @@
 import { useMemo } from "react";
 import TodoListItem from "./TodoListItem";
 
-function TodoList({ todoList, dataVersion, onCompleteTodo, onUpdateTodo }) {
+function TodoList({
+  todoList = [],
+  dataVersion,
+  statusFilter = "all",
+  onCompleteTodo,
+  onUpdateTodo,
+}) {
   const filteredTodoList = useMemo(() => {
-    return {
-      version: dataVersion,
-      todos: todoList.filter((todo) => !todo.isCompleted),
-    };
-  }, [todoList, dataVersion]);
+    const todos = Array.isArray(todoList) ? todoList : [];
+
+    if (statusFilter === "active") {
+      return todos.filter((todo) => !todo.isCompleted);
+    }
+
+    if (statusFilter === "completed") {
+      return todos.filter((todo) => todo.isCompleted);
+    }
+
+    return todos;
+  }, [todoList, dataVersion, statusFilter]);
 
   return (
     <ul>
-      {filteredTodoList.todos.map((todo) => (
+            
+      {filteredTodoList.map((todo) => (
         <TodoListItem
           key={todo.id}
           todo={todo}
@@ -19,6 +33,8 @@ function TodoList({ todoList, dataVersion, onCompleteTodo, onUpdateTodo }) {
           onUpdateTodo={onUpdateTodo}
         />
       ))}
+            {filteredTodoList.length === 0 && <li>No todos found.</li>}
+          
     </ul>
   );
 }
