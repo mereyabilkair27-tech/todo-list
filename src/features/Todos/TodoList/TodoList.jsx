@@ -7,6 +7,7 @@ function TodoList({
   statusFilter = "all",
   onCompleteTodo,
   onUpdateTodo,
+  onDeleteTodo,
 }) {
   const filteredTodoList = useMemo(() => {
     const todos = Array.isArray(todoList) ? todoList : [];
@@ -23,7 +24,7 @@ function TodoList({
   }, [todoList, dataVersion, statusFilter]);
 
   return (
-    <ul>
+    <ul className="todo-list">
             
       {filteredTodoList.map((todo) => (
         <TodoListItem
@@ -31,9 +32,13 @@ function TodoList({
           todo={todo}
           onCompleteTodo={onCompleteTodo}
           onUpdateTodo={onUpdateTodo}
+          onDeleteTodo={onDeleteTodo}
         />
       ))}
-            {filteredTodoList.length === 0 && <li>No todos found.</li>}
+            
+      {filteredTodoList.length === 0 && (
+        <li className="empty-state">No todos found.</li>
+      )}
           
     </ul>
   );
