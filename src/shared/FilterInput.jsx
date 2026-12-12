@@ -1,13 +1,14 @@
 function FilterInput({ filterTerm, onFilterChange }) {
   return (
-    <div>
-      <label htmlFor="filterInput">Search todos:</label>
+    <div className="filter-control">
+      <label htmlFor="task-search">Search tasks</label>
+
       <input
-        id="filterInput"
-        type="text"
+        id="task-search"
+        type="search"
         value={filterTerm}
-        onChange={(e) => onFilterChange(e.target.value)}
-        placeholder="Search by title..."
+        onChange={(event) => onFilterChange(event.target.value)}
+        placeholder="Search..."
       />
     </div>
   );

@@ -1,10 +1,9 @@
+import { Link } from "react-router";
 import { useAuth } from "../contexts/AuthContext";
-import { useNavigate } from "react-router";
 import Navigation from "../components/Navigation";
 
 function Header() {
-  const { email, isAuthenticated, logout } = useAuth();
-  const navigate = useNavigate();
+  const { isAuthenticated, logout } = useAuth();
 
   async function handleLogOut() {
     const result = await logout();
@@ -12,20 +11,25 @@ function Header() {
     if (!result.success) {
       console.error(result.error);
     }
-    navigate("/login", { replace: true });
   }
 
   return (
-    <header>
-      <h1>Todo List App</h1>
+    <header className="app-header">
+      <Link to="/" className="brand">
+        <span className="brand-mark">L</span>
+        little things
+      </Link>
+
       <Navigation />
 
       {isAuthenticated && (
-        <div>
-          <span>{email}</span>
-
-          <button type="button" onClick={handleLogOut}>
-            Log Out
+        <div className="header-user">
+          <button
+            type="button"
+            className="logout-button"
+            onClick={handleLogOut}
+          >
+            Log out
           </button>
         </div>
       )}

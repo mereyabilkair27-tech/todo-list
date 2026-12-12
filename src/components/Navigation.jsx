@@ -3,47 +3,19 @@ import { useAuth } from "../contexts/AuthContext";
 
 function Navigation() {
   const { isAuthenticated } = useAuth();
-  const navLinkStyle = ({ isActive }) => ({
-    fontWeight: isActive ? "bold" : "normal",
-    textDecoration: isActive ? "underline" : "none",
-  });
 
   return (
-    <nav>
-      <ul
-        style={{
-          display: "flex",
-          gap: "1rem",
-          listStyle: "none",
-          padding: 0,
-        }}
-      >
-        <li>
-          <NavLink to="/about" style={navLinkStyle}>
-            About
-          </NavLink>
-        </li>
-        {isAuthenticated ? (
-          <>
-            <li>
-              <NavLink to="/todos" style={navLinkStyle}>
-                Todos
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/profile" style={navLinkStyle}>
-                Profile
-              </NavLink>
-            </li>
-          </>
-        ) : (
-          <li>
-            <NavLink to="/login" style={navLinkStyle}>
-              Login
-            </NavLink>
-          </li>
-        )}
-      </ul>
+    <nav className="main-navigation">
+      <NavLink to="/about">About</NavLink>
+
+      {isAuthenticated ? (
+        <>
+          <NavLink to="/todos">My tasks</NavLink>
+          <NavLink to="/profile">Profile</NavLink>
+        </>
+      ) : (
+        <NavLink to="/login">Login</NavLink>
+      )}
     </nav>
   );
 }

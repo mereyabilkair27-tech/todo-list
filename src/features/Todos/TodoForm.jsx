@@ -1,31 +1,44 @@
 import { useState } from "react";
-import TextInputWithLabel from "../../shared/TextInputWithLabel";
 import { isValidTodoTitle } from "../../utils/todoValidation";
 
 function TodoForm({ onAddTodo }) {
-  const [workingTodoTitle, setWorkingTodoTitle] = useState("");
+  const [title, setTitle] = useState("");
+  const [error, setError] = useState("");
 
-  function handleAddTodo(event) {
+  function handleSubmit(event) {
     event.preventDefault();
 
-    if (!isValidTodoTitle(workingTodoTitle)) return;
+    const trimmedTitle = title.trim();
 
-    onAddTodo(workingTodoTitle.trim());
-    setWorkingTodoTitle("");
+    if (!isValidTodoTitle(trimmedTitle)) {
+      setError("Please enter a valid task.");
+      return;
+    }
+
+    onAddTodo(trimmedTitle);
+    setTitle("");
+    setError("");
   }
 
   return (
-    <form onSubmit={handleAddTodo}>
-      <TextInputWithLabel
-        elementId="todoTitle"
-        labelText="Todo"
-        value={workingTodoTitle}
-        onChange={(event) => setWorkingTodoTitle(event.target.value)}
-      />
+    <form className="todo-form" onSubmit={handleSubmit}>
+      <div className="todo-form-field">
+        <input
+          type="text"
+          value={title}
+          maxLength={100}
+          onChange={(event) => {
+            setTitle(event.target.value);
+            setError("");
+          }}
+          placeholder="Add a new task..."
+          aria-label="New task"
+        />
 
-      <button type="submit" disabled={!isValidTodoTitle(workingTodoTitle)}>
-        Add Todo
-      </button>
+        {error && <p className="message-error">{error}</p>}
+      </div>
+
+      <button type="submit">+ Add task</button>
     </form>
   );
 }
